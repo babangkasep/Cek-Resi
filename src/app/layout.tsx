@@ -16,7 +16,7 @@ const geistMono = localFont({
 export const metadata: Metadata = {
   title: "Cek Resi — Lacak Paket Online",
   description:
-    "Lacak resi pengiriman dari JNE, J&T, SiCepat, POS, TIKI, AnterAja, Wahana, Ninja, dan Lion Parcel secara cepat dan gratis.",
+    "Lacak resi pengiriman dari JNE, J&T, SiCepat, POS, TIKI, AnterAja, Wahana, Ninja, Lion Parcel, dan SPX/Shopee Express secara cepat dan gratis.",
 };
 
 export default function RootLayout({

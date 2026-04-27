@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { COURIERS } from "@/lib/couriers";
 import type { TrackingResponse } from "@/lib/types";
 import TrackingResult from "./TrackingResult";
+import TrackingFallbackCard from "./TrackingFallbackCard";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -32,7 +33,7 @@ export default function TrackingForm() {
         cache: "no-store",
       });
       const json = (await res.json()) as TrackingResponse & { message?: string };
-      if (!res.ok || !json.data) {
+      if (!res.ok || (!json.data && !json.fallback)) {
         setStatus("error");
         setError(json.message || "Gagal melacak resi");
         return;
@@ -123,9 +124,18 @@ export default function TrackingForm() {
         )}
       </form>
 
-      {status === "success" && data && (
+      {status === "success" && data?.fallback && (
         <div className="mt-8">
-          <TrackingResult response={data} />
+          <TrackingFallbackCard
+            fallback={data.fallback}
+            message={data.message}
+          />
+        </div>
+      )}
+
+      {status === "success" && data?.data && (
+        <div className="mt-8">
+          <TrackingResult data={data.data} demo={data.demo} />
         </div>
       )}
     </div>
