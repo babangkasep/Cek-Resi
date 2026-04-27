@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
-import { isCourierCode } from "@/lib/couriers";
+import {
+  getCourierFallbackUrl,
+  getCourierName,
+  isCourierCode,
+} from "@/lib/couriers";
 import { buildDemoTracking } from "@/lib/demoData";
 import type { TrackingResponse } from "@/lib/types";
 
@@ -24,6 +28,21 @@ export async function GET(request: Request) {
       { status: 400, message: "Kurir tidak valid" },
       { status: 400 },
     );
+  }
+
+  const fallbackUrl = getCourierFallbackUrl(courier, awb);
+  if (fallbackUrl) {
+    const response: TrackingResponse = {
+      status: 200,
+      message:
+        "Pelacakan kurir ini dialihkan ke situs resmi karena belum didukung BinderByte API.",
+      fallback: {
+        url: fallbackUrl,
+        courier: getCourierName(courier),
+        awb,
+      },
+    };
+    return NextResponse.json(response);
   }
 
   const apiKey = process.env.BINDERBYTE_API_KEY;

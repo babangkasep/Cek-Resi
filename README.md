@@ -1,6 +1,8 @@
 # Cek Resi
 
-Web app untuk melacak resi pengiriman dari berbagai kurir di Indonesia (JNE, J&T, SiCepat, POS Indonesia, TIKI, AnterAja, Wahana, Ninja Xpress, Lion Parcel). Dibangun dengan **Next.js 14**, **TypeScript**, dan **Tailwind CSS**, menggunakan [BinderByte API](https://binderbyte.com) sebagai sumber data tracking.
+Web app untuk melacak resi pengiriman dari berbagai kurir di Indonesia (JNE, J&T, SiCepat, POS Indonesia, TIKI, AnterAja, Wahana, Ninja Xpress, Lion Parcel, SPX/Shopee Express). Dibangun dengan **Next.js 14**, **TypeScript**, dan **Tailwind CSS**, menggunakan [BinderByte API](https://binderbyte.com) sebagai sumber data tracking.
+
+> **Catatan SPX:** BinderByte belum mendukung SPX/Shopee Express. Untuk kurir ini, aplikasi akan mengarahkan pengguna ke halaman pelacakan resmi di [spx.co.id](https://spx.co.id) dengan nomor resi yang sudah diisi.
 
 ## Fitur
 
@@ -48,7 +50,9 @@ Buka [http://localhost:3000](http://localhost:3000).
 GET /api/track?awb=<nomor_resi>&courier=<kode_kurir>
 ```
 
-Kode kurir yang didukung: `jne`, `jnt`, `sicepat`, `pos`, `tiki`, `anteraja`, `wahana`, `ninja`, `lion`.
+Kode kurir yang didukung: `jne`, `jnt`, `sicepat`, `pos`, `tiki`, `anteraja`, `wahana`, `ninja`, `lion`, `spx`.
+
+Untuk `spx`, response akan mengandung field `fallback` (bukan `data`) dengan URL menuju halaman pelacakan resmi SPX.
 
 Contoh:
 

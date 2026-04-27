@@ -9,7 +9,7 @@ export default function Home() {
         </h1>
         <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-400 text-balance">
           Lacak paket dari JNE, J&amp;T, SiCepat, POS, TIKI, AnterAja, Wahana,
-          Ninja, dan Lion Parcel — cepat dan gratis.
+          Ninja, Lion Parcel, dan SPX/Shopee Express — cepat dan gratis.
         </p>
       </div>
 
