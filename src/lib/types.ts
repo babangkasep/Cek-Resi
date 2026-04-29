@@ -28,11 +28,18 @@ export type TrackingData = {
   history: TrackingHistoryItem[];
 };
 
+export type TrackingFallback = {
+  url: string;
+  courier: string;
+  awb: string;
+};
+
 export type TrackingResponse = {
   status: number;
   message: string;
-  data: TrackingData;
+  data?: TrackingData;
   demo?: boolean;
+  fallback?: TrackingFallback;
 };
 
 export type TrackingError = {

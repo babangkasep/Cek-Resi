@@ -1,7 +1,8 @@
-import type { TrackingResponse } from "@/lib/types";
+import type { TrackingData } from "@/lib/types";
 
 type Props = {
-  response: TrackingResponse;
+  data: TrackingData;
+  demo?: boolean;
 };
 
 function StatusBadge({ status }: { status: string }) {
@@ -42,12 +43,12 @@ function InfoRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-export default function TrackingResult({ response }: Props) {
-  const { summary, detail, history } = response.data;
+export default function TrackingResult({ data, demo }: Props) {
+  const { summary, detail, history } = data;
 
   return (
     <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 overflow-hidden">
-      {response.demo && (
+      {demo && (
         <div className="px-6 py-3 bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300 text-sm">
           <strong>Mode demo:</strong> data di bawah ini adalah contoh. Set{" "}
           <code className="px-1 py-0.5 rounded bg-amber-100 dark:bg-amber-900/60 font-mono text-xs">
