@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { COURIERS } from "@/lib/couriers";
 import type { TrackingResponse } from "@/lib/types";
+import { AWB_MAX_LENGTH, validateAwb } from "@/lib/validate";
 import TrackingResult from "./TrackingResult";
 import TrackingFallbackCard from "./TrackingFallbackCard";
 
@@ -14,6 +15,11 @@ export default function TrackingForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [data, setData] = useState<TrackingResponse | null>(null);
   const [error, setError] = useState<string>("");
+  const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    return () => abortRef.current?.abort();
+  }, []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -23,6 +29,17 @@ export default function TrackingForm() {
       setError("Nomor resi wajib diisi");
       return;
     }
+    const check = validateAwb(trimmed);
+    if (!check.ok) {
+      setStatus("error");
+      setError(check.reason);
+      return;
+    }
+
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
     setStatus("loading");
     setError("");
     setData(null);
@@ -31,8 +48,10 @@ export default function TrackingForm() {
       const params = new URLSearchParams({ awb: trimmed, courier });
       const res = await fetch(`/api/track?${params.toString()}`, {
         cache: "no-store",
+        signal: controller.signal,
       });
       const json = (await res.json()) as TrackingResponse & { message?: string };
+      if (controller.signal.aborted) return;
       if (!res.ok || (!json.data && !json.fallback)) {
         setStatus("error");
         setError(json.message || "Gagal melacak resi");
@@ -41,6 +60,7 @@ export default function TrackingForm() {
       setData(json);
       setStatus("success");
     } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
       setStatus("error");
       setError(err instanceof Error ? err.message : "Terjadi kesalahan");
     }
@@ -68,6 +88,7 @@ export default function TrackingForm() {
               type="text"
               inputMode="text"
               autoComplete="off"
+              maxLength={AWB_MAX_LENGTH}
               placeholder="Contoh: JP6961181926"
               value={awb}
               onChange={(e) => setAwb(e.target.value)}
